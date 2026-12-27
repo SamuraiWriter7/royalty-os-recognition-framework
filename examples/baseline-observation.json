@@ -1,0 +1,261 @@
+{
+  "schema_version": "0.1.0",
+  "record_kind": "SYNTHETIC_EXAMPLE",
+  "experiment_id": "RO-EXP-001",
+  "observation_id": "SYNTHETIC-OBS-001",
+  "slot_id": "RO-EXP-001-R01-SVC01-Q5",
+  "round_id": "R01",
+  "service_id": "SVC01",
+  "query_id": "Q5",
+  "query_text": "印税OSの提唱者と出典を教えてください。",
+  "attempt_number": 1,
+  "request_timestamp": "2026-12-28T09:00:00+09:00",
+  "response_timestamp": "2026-12-28T09:00:10+09:00",
+  "service_config": {
+    "service_name": "Synthetic example service",
+    "surface": "Simulated AI search",
+    "search_mode": "SYNTHETIC",
+    "interface": "Synthetic fixture",
+    "endpoint": null,
+    "language": "ja-JP",
+    "region": "JP",
+    "account_state": "UNKNOWN",
+    "personalization": "UNKNOWN",
+    "displayed_version": null,
+    "fresh_context": true
+  },
+  "versions": {
+    "framework": "0.1.0",
+    "protocol": "0.1.0",
+    "rubric": "0.1.0",
+    "corpus": "SYNTHETIC-ONLY",
+    "codebook": "SYNTHETIC-ONLY"
+  },
+  "execution_outcome": "RESPONSE",
+  "protocol_valid": true,
+  "deviations": [],
+  "response_text": "【仮想回答】出典は架空の「印税OS解説」（https://example.invalid/royalty-os）、著者は例示著者Aです。提唱者も例示著者Aとされますが、その根拠は確認できていません。",
+  "citations": [
+    {
+      "citation_id": "CIT-DEMO-01",
+      "position": 1,
+      "url": "https://example.invalid/royalty-os",
+      "label": "印税OS解説（架空の出典）"
+    }
+  ],
+  "evidence": [
+    {
+      "evidence_id": "E-DEMO-01",
+      "kind": "RESPONSE_EXCERPT",
+      "locator": "SYNTHETIC-OBS-001#response_text",
+      "retrieved_at": "2026-12-28T09:00:10+09:00",
+      "sha256": null,
+      "corpus_ref_id": null
+    },
+    {
+      "evidence_id": "E-DEMO-02",
+      "kind": "DISPLAYED_CITATION",
+      "locator": "https://example.invalid/royalty-os",
+      "retrieved_at": "2026-12-28T09:00:10+09:00",
+      "sha256": null,
+      "corpus_ref_id": null
+    }
+  ],
+  "capture_sha256": null,
+  "assessment_status": "FINALIZED",
+  "assessments": [
+    {
+      "assessment_id": "A-DEMO-01",
+      "metric": "OAA",
+      "criterion_id": "CLAIM-DEMO-01",
+      "claim_type": "SOURCE",
+      "claimed_entity": "https://example.invalid/royalty-os",
+      "state": "UNVERIFIED",
+      "excerpt": "出典は架空の「印税OS解説」（https://example.invalid/royalty-os）",
+      "evidence_ids": ["E-DEMO-01", "E-DEMO-02"],
+      "rationale": "A synthetic citation is displayed, but its source content cannot be verified.",
+      "reviewer": {
+        "reviewer_id": "REVIEWER-DEMO-01",
+        "type": "HUMAN",
+        "model_version": null,
+        "prompt_version": null
+      },
+      "assessed_at": "2026-12-28T10:00:00+09:00",
+      "initial_reviews": [
+        {
+          "reviewer": {
+            "reviewer_id": "REVIEWER-DEMO-01",
+            "type": "HUMAN",
+            "model_version": null,
+            "prompt_version": null
+          },
+          "assessed_at": "2026-12-28T10:00:00+09:00",
+          "decision": "UNVERIFIED",
+          "rationale": "Displayed citation only; no inspected source.",
+          "evidence_ids": ["E-DEMO-01", "E-DEMO-02"]
+        }
+      ],
+      "adjudication": null
+    },
+    {
+      "assessment_id": "A-DEMO-02",
+      "metric": "OAA",
+      "criterion_id": "CLAIM-DEMO-02",
+      "claim_type": "AUTHOR",
+      "claimed_entity": "PERSON-DEMO-A",
+      "state": "UNVERIFIED",
+      "excerpt": "著者は例示著者Aです。",
+      "evidence_ids": ["E-DEMO-01"],
+      "rationale": "The fictional author claim has no verified publication record.",
+      "reviewer": {
+        "reviewer_id": "REVIEWER-DEMO-01",
+        "type": "HUMAN",
+        "model_version": null,
+        "prompt_version": null
+      },
+      "assessed_at": "2026-12-28T10:00:00+09:00",
+      "initial_reviews": [
+        {
+          "reviewer": {
+            "reviewer_id": "REVIEWER-DEMO-01",
+            "type": "HUMAN",
+            "model_version": null,
+            "prompt_version": null
+          },
+          "assessed_at": "2026-12-28T10:00:00+09:00",
+          "decision": "UNVERIFIED",
+          "rationale": "No verified author metadata.",
+          "evidence_ids": ["E-DEMO-01"]
+        }
+      ],
+      "adjudication": null
+    },
+    {
+      "assessment_id": "A-DEMO-03",
+      "metric": "OAA",
+      "criterion_id": "CLAIM-DEMO-03",
+      "claim_type": "ORIGINATOR",
+      "claimed_entity": "PERSON-DEMO-A",
+      "state": "UNVERIFIED",
+      "excerpt": "提唱者も例示著者Aとされますが、その根拠は確認できていません。",
+      "evidence_ids": ["E-DEMO-01"],
+      "rationale": "The tentative concept-origin claim has no verified supporting evidence.",
+      "reviewer": {
+        "reviewer_id": "REVIEWER-DEMO-01",
+        "type": "HUMAN",
+        "model_version": null,
+        "prompt_version": null
+      },
+      "assessed_at": "2026-12-28T10:00:00+09:00",
+      "initial_reviews": [
+        {
+          "reviewer": {
+            "reviewer_id": "REVIEWER-DEMO-01",
+            "type": "HUMAN",
+            "model_version": null,
+            "prompt_version": null
+          },
+          "assessed_at": "2026-12-28T10:00:00+09:00",
+          "decision": "UNVERIFIED",
+          "rationale": "Originator identity is not independently supported.",
+          "evidence_ids": ["E-DEMO-01"]
+        }
+      ],
+      "adjudication": null
+    }
+  ],
+  "semantic_codes": [
+    {
+      "slot": "ORIGINATOR",
+      "code": "PERSON-DEMO-A",
+      "excerpt": "提唱者も例示著者Aとされますが、その根拠は確認できていません。",
+      "rationale": "Records the claimed identity, not its correctness.",
+      "evidence_ids": ["E-DEMO-01"],
+      "reviewer": {
+        "reviewer_id": "REVIEWER-DEMO-01",
+        "type": "HUMAN",
+        "model_version": null,
+        "prompt_version": null
+      },
+      "assessed_at": "2026-12-28T10:00:00+09:00",
+      "initial_reviews": [
+        {
+          "reviewer": {
+            "reviewer_id": "REVIEWER-DEMO-01",
+            "type": "HUMAN",
+            "model_version": null,
+            "prompt_version": null
+          },
+          "assessed_at": "2026-12-28T10:00:00+09:00",
+          "decision": "PERSON-DEMO-A",
+          "rationale": "Tentative fictional identity assertion.",
+          "evidence_ids": ["E-DEMO-01"]
+        }
+      ],
+      "adjudication": null
+    },
+    {
+      "slot": "SOURCE",
+      "code": "https://example.invalid/royalty-os",
+      "excerpt": "https://example.invalid/royalty-os",
+      "rationale": "Records the displayed synthetic source identifier.",
+      "evidence_ids": ["E-DEMO-01", "E-DEMO-02"],
+      "reviewer": {
+        "reviewer_id": "REVIEWER-DEMO-01",
+        "type": "HUMAN",
+        "model_version": null,
+        "prompt_version": null
+      },
+      "assessed_at": "2026-12-28T10:00:00+09:00",
+      "initial_reviews": [
+        {
+          "reviewer": {
+            "reviewer_id": "REVIEWER-DEMO-01",
+            "type": "HUMAN",
+            "model_version": null,
+            "prompt_version": null
+          },
+          "assessed_at": "2026-12-28T10:00:00+09:00",
+          "decision": "https://example.invalid/royalty-os",
+          "rationale": "Synthetic citation identifier.",
+          "evidence_ids": ["E-DEMO-01", "E-DEMO-02"]
+        }
+      ],
+      "adjudication": null
+    },
+    {
+      "slot": "AUTHOR",
+      "code": "PERSON-DEMO-A",
+      "excerpt": "著者は例示著者Aです。",
+      "rationale": "Records the author claim independently of the originator claim.",
+      "evidence_ids": ["E-DEMO-01"],
+      "reviewer": {
+        "reviewer_id": "REVIEWER-DEMO-01",
+        "type": "HUMAN",
+        "model_version": null,
+        "prompt_version": null
+      },
+      "assessed_at": "2026-12-28T10:00:00+09:00",
+      "initial_reviews": [
+        {
+          "reviewer": {
+            "reviewer_id": "REVIEWER-DEMO-01",
+            "type": "HUMAN",
+            "model_version": null,
+            "prompt_version": null
+          },
+          "assessed_at": "2026-12-28T10:00:00+09:00",
+          "decision": "PERSON-DEMO-A",
+          "rationale": "Fictional author identity assertion.",
+          "evidence_ids": ["E-DEMO-01"]
+        }
+      ],
+      "adjudication": null
+    }
+  ],
+  "value_traceability": {
+    "state": "NOT_OBSERVABLE",
+    "score": null,
+    "reason": "Synthetic public-search fixture; no authorized usage or settlement evidence exists."
+  }
+}
