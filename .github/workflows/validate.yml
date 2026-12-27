@@ -1,0 +1,60 @@
+name: RO-RTF Validation
+
+"on":
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate RO-RTF v0.1.0
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install validation dependencies
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check "jsonschema[format]==4.26.0"
+
+      - name: Check format validators
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          from jsonschema import FormatChecker
+
+          checker = FormatChecker()
+          required = {"date-time", "uri"}
+          missing = required - set(checker.checkers)
+
+          if missing:
+              raise SystemExit(
+                  "[FAIL] Missing format validators: "
+                  + ", ".join(sorted(missing))
+              )
+
+          print("[PASS] Required date-time and URI format validators")
+          PY
+
+      - name: Compile validation script
+        run: |
+          set -euo pipefail
+          python -m py_compile scripts/validate.py
+
+      - name: Run RO-RTF validation
+        run: |
+          set -euo pipefail
+          python scripts/validate.py
